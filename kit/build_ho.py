@@ -205,11 +205,49 @@ def frame(fi):
         if t_in <= tt < t_out:
             k = min(1, (tt - t_in) / 0.28); c1 = 2.2
             sc = 1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2
-            simg = _sticker(sp, sw)
+            if sp.endswith('/'):             # animated badge: empty badge lands, then the symbol draws itself; eye blinks
+                di = max(0, min(10, int((tt - t_in - 0.20) / 0.05)))
+                fn = f'f{di:02d}.png'
+                if di >= 10 and os.path.exists(sp + 'b1.png'):
+                    ph = (tt - t_in - 0.9) % 1.5
+                    if 0.60 <= ph < 0.66 or 0.72 <= ph < 0.78: fn = 'b1.png'
+                    elif 0.66 <= ph < 0.72: fn = 'b2.png'
+                simg = _sticker(sp + fn, sw)
+            else:
+                simg = _sticker(sp, sw)
             if cy is None:
                 cy = min(1175, max(STEP_BOTTOM.get(step_of_time(t_in + 0.4), 900) + 40 + simg.height // 2, 1040))
             fa = min(1, k * 3) * min(1, (t_out - tt) / 0.18)
-            if mode == 'blink':
+            if mode == 'draw':             # quick clean landing with a small overshoot
+                kd = min(1, (tt - t_in) / 0.22)
+                sd = max(0.02, 1 + 1.7 * (kd - 1) ** 3 + 0.7 * (kd - 1) ** 2)
+                simg = simg.resize((max(2, int(simg.width * sd)), max(2, int(simg.height * sd))), Image.BICUBIC)
+                fa = min(1, kd * 4) * min(1, (t_out - tt) / 0.20)
+            elif mode == 'rush':           # object rushes at the viewer: small and far -> fills the screen
+                qr = min(1, (tt - t_in) / max(0.01, t_out - t_in))
+                sr_ = 0.10 * (11.0 ** (qr ** 1.7))
+                simg = simg.resize((max(2, int(simg.width * sr_)), max(2, int(simg.height * sr_))), Image.BICUBIC)
+                cx = cx + int(6 * math.sin(tt * 55) * qr); cy = cy + int(5 * math.cos(tt * 47) * qr)
+                fa = min(1, qr * 6)
+            elif mode == 'punch':            # hard spring pop with an expanding ring flash; no wobble
+                kp = min(1, (tt - t_in) / 0.30)
+                sp_ = max(0.02, 1 + 2.4 * (kp - 1) ** 3 + 1.4 * (kp - 1) ** 2)
+                pr = (tt - t_in) / 0.42
+                if pr < 1:
+                    from PIL import ImageDraw as _ID
+                    R = int(sw * 0.36 * (0.75 + 1.25 * pr)); lw = max(2, int(14 * (1 - pr)))
+                    ring = Image.new('RGBA', (2 * R + 40, 2 * R + 40), (0, 0, 0, 0))
+                    _ID.Draw(ring).ellipse((20, 20, 2 * R + 20, 2 * R + 20), outline=(255, 255, 255, int(190 * (1 - pr) ** 1.5)), width=lw)
+                    canvas.alpha_composite(ring, (int(cx - ring.width / 2), int(cy - ring.height / 2)))
+                simg = simg.resize((max(2, int(simg.width * sp_)), max(2, int(simg.height * sp_))), Image.BICUBIC)
+                fa = min(1, kp * 4) * min(1, (t_out - tt) / 0.20)
+            elif mode == 'glass':            # calm fade + gentle scale-in, slow float, no bounce
+                kg = min(1, (tt - t_in) / 0.42); eg = 1 - (1 - kg) ** 3
+                sg = 0.88 + 0.12 * eg
+                simg = simg.resize((max(2, int(simg.width * sg)), max(2, int(simg.height * sg))), Image.BICUBIC)
+                cy = cy + int(10 * (1 - eg)) + int(3 * math.sin((tt - t_in) * 1.6))
+                fa = eg * min(1, (t_out - tt) / 0.28)
+            elif mode == 'blink':
                 fa *= 1.0 if int((tt - t_in) * 2.5) % 2 == 0 else 0.25
             else:
                 w2 = max(2, int(simg.width * sc)); h2 = max(2, int(simg.height * sc))
@@ -218,6 +256,10 @@ def frame(fi):
             if fa < 1:
                 simg = simg.copy(); simg.putalpha(simg.getchannel('A').point(lambda v: int(v * fa)))
             canvas.alpha_composite(simg, (int(cx - simg.width / 2), int(cy - simg.height / 2)))
+    for ft in globals().get('FLASHES', []):      # white impact flash
+        if ft <= tt < ft + 0.20:
+            fl = Image.new('RGBA', canvas.size, (255, 255, 255, int(215 * (1 - (tt - ft) / 0.20) ** 1.5)))
+            canvas.alpha_composite(fl)
     # chrome (label, photo, line, dashes, footer) fades in at 3.0s
     ca = np.clip((tt - (STEP_START[1] - 0.25)) / 0.3, 0, 1)
     if ca > 0:
