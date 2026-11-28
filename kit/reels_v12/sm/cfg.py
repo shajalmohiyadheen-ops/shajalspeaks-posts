@@ -37,7 +37,7 @@ LINES = [
 ]
 _S = 'stickers/'
 def _end(i): return T[i][0] - 0.42
-GROW = ('lion_',)
+GROW = ('bag_',)
 STICKERS = [
  (K + '/assets/iphone.png', T[5][0] + 0.15, T[6][0] - 0.28, 540, 1118, 482),
  (K + '/assets/dontcare2.png', T[6][0] + 0.2, T[7][0] - 0.30, 540, 1010, 520),
@@ -49,9 +49,9 @@ STICKERS = [
  (_S + 'chat.png', T[9][0] + 1.50, _end(10), 780, None, 160),
  (_S + 'hospital.png', T[10][0] + 1.7, _end(11), 540, None, 210),
  (_S + 'rewind.png', T[13][1] + 0.05, T[14][0] - 0.12, 880, 247, 150, 'blink'),
- (K + '/assets/lion_1.png', T[14][0] + 0.15, T[14][0] + 0.80, 540, 1195, 170, 'card'),
- (K + '/assets/lion_2.png', T[14][0] + 0.80, T[15][0] + 0.40, 540, 1160, 250, 'card'),
- (K + '/assets/lion_3.png', T[15][0] + 0.40, T[16][0] + 1.15, 540, 1135, 340),
+ (K + '/assets/bag_1.png', T[14][0] + 0.15, T[14][0] + 0.80, 540, 1158, 200),
+ (K + '/assets/bag_2.png', T[14][0] + 0.80, T[15][0] + 0.40, 540, 1131, 300),
+ (K + '/assets/bag_3.png', T[15][0] + 0.40, T[16][0] + 1.15, 540, 1070, 380),
  (_S + 'alarm.png', T[16][0] + 1.3, _end(17), 540, None, 200),
 ]
 exec(open('reels/fu_v2/hook_fu.py').read())
