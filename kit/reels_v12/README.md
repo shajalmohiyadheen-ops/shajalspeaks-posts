@@ -11,3 +11,9 @@
 - emo.py reels/<k> <first> <last> [wah_unit]: emotional track under the emotional lines only, hard stop, Shajal's rewind sound in an inserted pause, then back to normal. cmp: `emo.py reels/cmp 17 20 5`; ref: `emo.py reels/ref 15 22` then `reels/ref/extra.py` (applause at "ribbon cut", coffee pour at "Arabic coffee", like click at "Reflex ആയി അടിച്ചുപോയി"; all synthesized in sfx_extra.py).
 - Needs assets/emotional_track.wav and assets/rewind.wav (Shajal's files, NOT in this repo; ask him for them).
 - times_c.json here already include the inserted rewind pause.
+
+## SMALL v10 (28 Nov 20:47) — rebuilt from the finished Reel
+- No recording was kept, so voice_c.wav = audio of the original reel (0–38.66 s; whoosh/ticks already inside) and mix_ho.py is NOT run. Steps: copy reels_v11i/sm + assets to reels/sm, extract audio, `python3 emo.py reels/sm 11 13`, then `bash build_sm.sh` (runs reels/sm/extra.py for sfx: icon pops, message tones, growth chimes, ringtone).
+- End card voice is now the short clip assets/tagline_voice_short.wav ("Nothing personal. Just business." only), starting 0.8 s into the end card.
+- Not in the repo (source unconfirmed or stock): ring.wav (iPhone ringtone), iphone.png, iphone_ismail.png, dome.png, dontcare2.png (watermarked stock character with redrawn lettering), emotional_track.wav, rewind.wav. lion_1/2/3.png were generated in Shajal's Canva and are included.
+- cfg_butterfly.py = the alternative with butterfly stages (not used).
