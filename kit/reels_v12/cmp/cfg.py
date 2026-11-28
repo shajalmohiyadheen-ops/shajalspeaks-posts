@@ -45,6 +45,7 @@ LINES = [
 _S = 'stickers/'
 def _end(i): return T[i][0] - 0.42
 STICKERS = [
+ (_S + 'rewind.png', T[20][1] + 0.05, T[21][0] - 0.12, 880, 247, 150, 'blink'),
  (K + '/assets/thief_bust.png', T[7][0] + 1.0, _end(8), 540, 1085, 320),
  (K + '/assets/thief_face.png', T[8][0] + 0.05, T[9][0] + 0.05, 540, 1110, 386, 'card'),
  (K + '/assets/thief_mo.png', T[9][0] + 0.05, _end(11), 540, 1110, 736, 'card'),
