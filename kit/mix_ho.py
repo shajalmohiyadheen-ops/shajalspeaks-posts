@@ -26,6 +26,10 @@ if b.TICKS:
         fq=2200-1100*i/len(times); L=int(0.018*sr)
         put(np.sin(2*np.pi*fq*np.arange(L)/sr)*np.exp(-np.arange(L)/(0.004*sr)), tt, 0.34)
 put(th, b.SLAM, 1.35)
+for stk in getattr(b,'STICKERS',[]):
+    if len(stk)>6: continue
+    L=int(0.07*sr); tt_=np.arange(L)/sr
+    put(np.sin(2*np.pi*(520+2600*tt_)*tt_)*np.exp(-tt_/0.02), stk[1], 0.30)
 out=np.clip(out,-1,1)
 ww=wave.open(f'{k}/sfx.wav','wb'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(sr); ww.writeframes((out*32767).astype(np.int16).tobytes()); ww.close()
 print(k,'body_end',round(b.BODY_END,2))

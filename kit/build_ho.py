@@ -29,6 +29,7 @@ SMALL = font(NOTO, 44, 700)
 # each line: (start,end in trimmed seconds, step, [blocks]); block = (style, [(color,text),...]) ; style 'big'|'small'|'pill'
 def t(a, b): return (a, b)
 exec(open(CFG).read())
+NSTEPS = globals().get('NSTEPS', 7)
 
 # ---------------- layout ----------------
 X0, MAXW, Y0 = 90, 900, 520
@@ -90,14 +91,16 @@ def layout_line(line, ytop):
 
 # group by step; place lines sequentially, shifting up if overflow
 STEP_START = {}
+STEP_BOTTOM = {}
 PLACED = []   # (line_index, words, step)
-for step in range(1, 8):
+for step in range(1, NSTEPS + 1):
     idx = [i for i, l in enumerate(LINES) if l[1] == step]
     y = globals().get('Y0_STEP', {}).get(step, Y0)
     for i in idx:
         ws, y2 = layout_line(LINES[i], y)
         PLACED.append((i, ws, step))
         y = y2 + 10
+    STEP_BOTTOM[step] = y
     if y > 1250:
         print('WARN overflow step', step, y)
     STEP_START[step] = LINES[idx[0]][0][0] - LEAD - 0.05
@@ -113,10 +116,10 @@ def label_img(step):
     im = Image.new('RGBA', (420, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.ellipse((0, 24, 12, 36), fill=LABEL_RGB + (255,))
     x = 24
-    for ch in f'STEP {step:02d} / 07':
+    for ch in f'STEP {step:02d} / {NSTEPS:02d}':
         d.text((x, 30), ch, font=labf, fill=LABEL_RGB + (255,), anchor='lm'); x += labf.getlength(ch) + 4
     return im
-LABELS = {s: label_img(s) for s in range(1, 8)}
+LABELS = {s: label_img(s) for s in range(1, NSTEPS + 1)}
 
 # voice envelope
 wv = wave.open(K + '/voice_c.wav'); sr = wv.getframerate()
@@ -141,6 +144,12 @@ def shake(tt):
 
 # ---------------- frames ----------------
 def ease(x): return 1 - (1 - x) ** 3
+
+_SC = {}
+def _sticker(p, w):
+    if (p, w) not in _SC:
+        im = Image.open(p).convert('RGBA'); _SC[(p, w)] = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    return _SC[(p, w)]
 
 def frame(fi):
     tt = fi / FPS
@@ -190,6 +199,25 @@ def frame(fi):
                     img = img.copy(); img.putalpha(img.getchannel('A').point(lambda v: int(v * alpha)))
                 ox = int(w.x - (img.width - w.img.width) / 2) + slide; oy = int(w.y - (img.height - w.img.height) / 2)
                 canvas.alpha_composite(img, (ox, oy))
+    # stickers: (path, t_in, t_out, cx, cy|None, width[, mode]) pop in with overshoot, wiggle, fade out; mode 'blink' = flashing badge
+    for stk in globals().get('STICKERS', []):
+        sp, t_in, t_out, cx, cy, sw = stk[:6]; mode = stk[6] if len(stk) > 6 else 'pop'
+        if t_in <= tt < t_out:
+            k = min(1, (tt - t_in) / 0.28); c1 = 2.2
+            sc = 1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2
+            simg = _sticker(sp, sw)
+            if cy is None:
+                cy = min(1175, max(STEP_BOTTOM.get(step_of_time(t_in + 0.4), 900) + 40 + simg.height // 2, 1040))
+            fa = min(1, k * 3) * min(1, (t_out - tt) / 0.18)
+            if mode == 'blink':
+                fa *= 1.0 if int((tt - t_in) * 2.5) % 2 == 0 else 0.25
+            else:
+                w2 = max(2, int(simg.width * sc)); h2 = max(2, int(simg.height * sc))
+                simg = simg.resize((w2, h2), Image.BILINEAR)
+                if mode != 'card': simg = simg.rotate(4 * math.sin((tt - t_in) * 7) * (1 if k >= 1 else k), resample=Image.BICUBIC, expand=True)
+            if fa < 1:
+                simg = simg.copy(); simg.putalpha(simg.getchannel('A').point(lambda v: int(v * fa)))
+            canvas.alpha_composite(simg, (int(cx - simg.width / 2), int(cy - simg.height / 2)))
     # chrome (label, photo, line, dashes, footer) fades in at 3.0s
     ca = np.clip((tt - (STEP_START[1] - 0.25)) / 0.3, 0, 1)
     if ca > 0:
@@ -200,7 +228,7 @@ def frame(fi):
         v = ENVS[min(fi, len(ENVS) - 1)]
         half = int(20 + 100 * v)
         d.rounded_rectangle((215 - half, 1600, 215 + half, 1614), radius=7, fill=(255, 196, 0, 255))
-        for k in range(7):
+        for k in range(NSTEPS):
             x = 90 + 58 * k
             d.rectangle((x, 1662, x + 45, 1669), fill=(255, 196, 0, 255) if k < st else (51, 51, 51, 255))
         if ca < 1:
