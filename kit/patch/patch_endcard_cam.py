@@ -16,7 +16,7 @@ CX, CY = 540, 988                 # centre of logo + tagline block in the origin
 LOGO_L, LOGO_R = 302, 778         # logo width in the original end card
 TAG_BOTTOM = 1104
 TXT_DELAY = float(__import__("os").environ.get("TXT_DELAY", "2.2"))   # s after end card starts
-HOLD = 1.5
+HOLD = float(__import__("os").environ.get("HOLD", "1.5"))
 import os as _o
 RED = (230, 66, 66) if _o.environ.get('TAGMATCH') == '1' else (235, 30, 38)   # TAGMATCH: same red as 'Speaks' in the logo
 MONT = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
