@@ -17,7 +17,8 @@ LOGO_L, LOGO_R = 302, 778         # logo width in the original end card
 TAG_BOTTOM = 1104
 TXT_DELAY = 2.2                   # s after end card starts (tagline already typed)
 HOLD = 1.5
-RED = (235, 30, 38)
+import os as _o
+RED = (230, 66, 66) if _o.environ.get('TAGMATCH') == '1' else (235, 30, 38)   # TAGMATCH: same red as 'Speaks' in the logo
 MONT = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
 
 clean = np.asarray(Image.open(CLEAN).convert('RGB')).copy()
@@ -26,10 +27,14 @@ cam = Image.open(CAM).convert('RGBA'); cam = cam.crop(cam.getbbox())
 # ---- follow line, justified to the scaled logo width ----
 L = int(CX + (LOGO_L - CX) * SCALE); R = int(CX + (LOGO_R - CX) * SCALE)
 target = R - L
-f = ImageFont.truetype(MONT, 29); f.set_variation_by_axes([700])
+import os
+MATCH = os.environ.get('TAGMATCH') == '1'    # Shajal 30 Nov: follow line in the same font as the tagline (Montserrat 500, tight tracking, centred)
+f = ImageFont.truetype(MONT, 32 if MATCH else 29); f.set_variation_by_axes([600 if MATCH else 700])
 chars = list(TEXT)
 widths = [f.getlength(c) for c in chars]
-track = (target - sum(widths)) / (len(chars) - 1)
+track = -0.4 if MATCH else (target - sum(widths)) / (len(chars) - 1)
+if MATCH:
+    tw = sum(widths) + track * (len(chars) - 1); L = int(540 - tw / 2); target = int(tw) + 2
 asc = f.getbbox('H')
 line = Image.new('RGBA', (target + 4, 60), (0, 0, 0, 0))
 d = ImageDraw.Draw(line); x = 0.0

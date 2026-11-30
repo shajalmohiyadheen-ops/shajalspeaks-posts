@@ -136,6 +136,10 @@ for v in ENV:
     sm = sm + (v - sm) * (0.6 if v > sm else 0.25); ENVS.append(sm)
 
 def shake(tt):
+    for s0, amp in globals().get('SHAKES', []):
+        if s0 <= tt < s0 + 0.3:
+            a = amp * (1 - (tt - s0) / 0.3); rnd = random.Random(int(tt * 1000))
+            return int(rnd.uniform(-a, a)), int(rnd.uniform(-a, a))
     if SLAM <= tt < SLAM + 0.3:
         a = 14 * (1 - (tt - SLAM) / 0.3)
         rnd = random.Random(int(tt * 1000))
@@ -256,6 +260,8 @@ def frame(fi):
             if fa < 1:
                 simg = simg.copy(); simg.putalpha(simg.getchannel('A').point(lambda v: int(v * fa)))
             canvas.alpha_composite(simg, (int(cx - simg.width / 2), int(cy - simg.height / 2)))
+    for ov in globals().get('OVERLAYS', []):      # custom animated layers from cfg: ov(tt, canvas)
+        ov(tt, canvas)
     for ft in globals().get('FLASHES', []):      # white impact flash
         if ft <= tt < ft + 0.20:
             fl = Image.new('RGBA', canvas.size, (255, 255, 255, int(215 * (1 - (tt - ft) / 0.20) ** 1.5)))
@@ -277,6 +283,8 @@ def frame(fi):
             ch.putalpha(ch.getchannel('A').point(lambda q: int(q * ca)))
         canvas.alpha_composite(ch)
     canvas.alpha_composite(footer.convert('RGBA'), (70, 1720))
+    if (dx or dy) and tt >= HOOK_OUT + 0.25:      # body shake (SHAKES)
+        sh = Image.new('RGBA', canvas.size); sh.paste(bg.convert('RGBA')); sh.alpha_composite(canvas, (dx, dy)); canvas = sh
     return canvas.convert('RGB')
 
 if __name__ == '__main__':
