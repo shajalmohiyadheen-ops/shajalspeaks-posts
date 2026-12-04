@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:S;font-weight:300;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-300-normal.woff2)}
+@font-face{font-family:S;font-weight:400;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:S;font-weight:600;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2)}
+@font-face{font-family:AR;font-weight:300;src:url(node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-300-normal.woff2)}
+@font-face{font-family:AR;font-weight:400;src:url(node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:ML;font-weight:300;src:url(node_modules/@fontsource/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-300-normal.woff2)}
+@font-face{font-family:ML;font-weight:400;src:url(node_modules/@fontsource/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-400-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:S,ML,sans-serif;font-weight:300;color:#1d1d1f;font-size:11.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 18mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11mm}
+.top img{height:12mm}
+.kw{font-weight:600;font-size:9pt;letter-spacing:.14em;color:#86868b}
+h1{font-weight:300;font-size:34pt;line-height:1.08;letter-spacing:-.01em;margin:0 0 4mm}
+h1 b{font-weight:600}
+.lede{font-size:13.5pt;color:#6e6e73;margin:0 0 10mm;max-width:150mm}
+.ml{font-family:ML,S;font-weight:300}
+h2{font-weight:600;font-size:15pt;margin:0 0 3mm;letter-spacing:-.005em}
+.card{background:#f5f5f7;border-radius:5mm;padding:6mm 8mm;margin-bottom:5mm}
+.msg{font-size:13pt;line-height:1.6}
+.msg .n{display:inline-block;width:7mm;font-weight:600;color:#0071e3}
+.lbl{font-size:8.5pt;font-weight:600;letter-spacing:.12em;color:#86868b;margin-bottom:2mm;text-transform:uppercase}
+.ar{font-family:AR;font-weight:400;direction:rtl;text-align:right;font-size:13pt;line-height:1.75}
+.ar .n{color:#0071e3;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:2mm}
+.opt{border:0.3mm solid #d2d2d7;border-radius:4mm;padding:6mm 5.5mm}
+.opt .big{font-weight:600;font-size:26pt;color:#0071e3;line-height:1}
+.opt h3{font-weight:600;font-size:12pt;margin:2mm 0 2mm}
+.opt p{margin:0 0 3mm;font-size:10.5pt;color:#424245}
+.opt q{display:block;font-size:10.5pt;color:#1d1d1f;border-left:0.6mm solid #0071e3;padding-left:3mm;quotes:none}
+ul{margin:0;padding-left:5mm}
+li{margin-bottom:1.6mm}
+.foot{position:absolute;left:18mm;right:18mm;bottom:12mm;display:flex;justify-content:space-between;align-items:center;border-top:0.3mm solid #d2d2d7;padding-top:4mm;font-size:9.5pt;color:#86868b}
+.foot b{color:#1d1d1f;font-weight:600}
+.note{font-size:9.5pt;color:#86868b}
+table{width:100%;border-collapse:collapse;font-size:10.5pt}
+th{text-align:left;font-weight:600;font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;color:#86868b;padding:2.5mm 3mm;border-bottom:0.3mm solid #d2d2d7}
+td{padding:3.2mm 3mm;border-bottom:0.3mm solid #e8e8ed;color:#1d1d1f}
+td.b{color:#c7c7cc}
+tr.tot td{font-weight:600;border-bottom:none}
+</style></head><body><div class="page">
+<div class="top"><img src="logo_dark.png"><span class="kw">PRICE · FREE TEMPLATE</span></div>
+<h1>"Too expensive"?<br><b>Ask before you discount.</b></h1>
+<p class="lede">"Too expensive" is not an answer. It's a question the customer hasn't finished. Find out what they're comparing you with, then reply to that.<br><span class="ml">Discount-ന് മുമ്പ് ഒരു ചോദ്യം.</span></p>
+<div class="card"><div class="lbl">The question · ask this first</div>
+<div class="msg">Sir, compared to what?</div>
+<div class="ml" style="margin-top:2mm;font-size:12pt">Sir, എന്തിനോട് compare ചെയ്യുമ്പോഴാണ് കൂടുതൽ?</div>
+<div class="ar" style="margin-top:2mm">أستاذ، أغلى مقارنةً بماذا؟</div></div>
+<div class="grid">
+<div class="opt"><div class="big">1</div><h3>Another quotation</h3><p>They have a cheaper offer. Compare scope, not totals.</p><q>Can we put both quotations side by side? I'll show you line by line what each one includes.</q></div>
+<div class="opt"><div class="big">2</div><h3>Their budget</h3><p>The money isn't there yet. Shape the deal to fit.</p><q>What budget do you have in mind, sir? We can do Phase 1 within it and the rest next quarter.</q></div>
+<div class="opt"><div class="big">3</div><h3>Last time's price</h3><p>They remember an older or simpler job. Show what's different.</p><q>Fair point, sir. Here's what this includes that the last one didn't, and what it saves you.</q></div>
+</div>
+<div class="foot"><span><b>Shajal Speaks</b> · Nothing personal. Just business.</span><span>WhatsApp <b>+966 56 174 9655</b></span></div></div><div class="page">
+<div class="top"><img src="logo_dark.png"><span class="kw">PRICE · SIDE-BY-SIDE SHEET</span></div>
+<h1>Put both quotes<br><b>side by side.</b></h1>
+<p class="lede" style="margin-bottom:6mm">Fill this in with the customer. The difference becomes visible, and so does the reason for your price.</p>
+<div class="card" style="padding:4mm 6mm"><table><tr><th>Item</th><th>Our quote</th><th>Other quote</th><th>What it means for you</th></tr><tr><td>Recording days</td><td>90</td><td>30</td><td class="b">3× longer evidence</td></tr><tr><td>Camera resolution</td><td></td><td></td><td class="b"></td></tr><tr><td>Installation & cabling</td><td></td><td></td><td class="b"></td></tr><tr><td>Training</td><td></td><td></td><td class="b"></td></tr><tr><td>Warranty</td><td></td><td></td><td class="b"></td></tr><tr><td>AMC / support</td><td></td><td></td><td class="b"></td></tr><tr><td>Delivery time</td><td></td><td></td><td class="b"></td></tr><tr class="tot"><td>Total (SAR)</td><td></td><td></td><td></td></tr></table></div>
+<div class="card"><h2>Rules</h2><ul>
+<li>Never offer a discount before asking "compared to what?"</li>
+<li>If you do give something, get something back: advance payment, a bigger scope, a longer contract.</li>
+<li>Say the difference in the customer's words: days of recording, hours saved, risk avoided. Not specs.</li>
+</ul></div>
+<div class="foot"><span><b>Shajal Speaks</b> · Nothing personal. Just business.</span><span>WhatsApp <b>+966 56 174 9655</b></span></div></div></body></html>
