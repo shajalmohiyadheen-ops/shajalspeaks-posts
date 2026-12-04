@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:S;font-weight:300;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-300-normal.woff2)}
+@font-face{font-family:S;font-weight:400;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:S;font-weight:600;src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2)}
+@font-face{font-family:AR;font-weight:300;src:url(node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-300-normal.woff2)}
+@font-face{font-family:AR;font-weight:400;src:url(node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:ML;font-weight:300;src:url(node_modules/@fontsource/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-300-normal.woff2)}
+@font-face{font-family:ML;font-weight:400;src:url(node_modules/@fontsource/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-400-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:S,ML,sans-serif;font-weight:300;color:#1d1d1f;font-size:11.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 18mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11mm}
+.top img{height:12mm}
+.kw{font-weight:600;font-size:9pt;letter-spacing:.14em;color:#86868b}
+h1{font-weight:300;font-size:34pt;line-height:1.08;letter-spacing:-.01em;margin:0 0 4mm}
+h1 b{font-weight:600}
+.lede{font-size:13.5pt;color:#6e6e73;margin:0 0 10mm;max-width:150mm}
+.ml{font-family:ML,S;font-weight:300}
+h2{font-weight:600;font-size:15pt;margin:0 0 3mm;letter-spacing:-.005em}
+.card{background:#f5f5f7;border-radius:5mm;padding:6mm 8mm;margin-bottom:5mm}
+.msg{font-size:13pt;line-height:1.6}
+.msg .n{display:inline-block;width:7mm;font-weight:600;color:#0071e3}
+.lbl{font-size:8.5pt;font-weight:600;letter-spacing:.12em;color:#86868b;margin-bottom:2mm;text-transform:uppercase}
+.ar{font-family:AR;font-weight:400;direction:rtl;text-align:right;font-size:13pt;line-height:1.75}
+.ar .n{color:#0071e3;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:2mm}
+.opt{border:0.3mm solid #d2d2d7;border-radius:4mm;padding:6mm 5.5mm}
+.opt .big{font-weight:600;font-size:26pt;color:#0071e3;line-height:1}
+.opt h3{font-weight:600;font-size:12pt;margin:2mm 0 2mm}
+.opt p{margin:0 0 3mm;font-size:10.5pt;color:#424245}
+.opt q{display:block;font-size:10.5pt;color:#1d1d1f;border-left:0.6mm solid #0071e3;padding-left:3mm;quotes:none}
+ul{margin:0;padding-left:5mm}
+li{margin-bottom:1.6mm}
+.foot{position:absolute;left:18mm;right:18mm;bottom:12mm;display:flex;justify-content:space-between;align-items:center;border-top:0.3mm solid #d2d2d7;padding-top:4mm;font-size:9.5pt;color:#86868b}
+.foot b{color:#1d1d1f;font-weight:600}
+.note{font-size:9.5pt;color:#86868b}
+table{width:100%;border-collapse:collapse;font-size:10.5pt}
+th{text-align:left;font-weight:600;font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;color:#86868b;padding:2.5mm 3mm;border-bottom:0.3mm solid #d2d2d7}
+td{padding:3.2mm 3mm;border-bottom:0.3mm solid #e8e8ed;color:#1d1d1f}
+td.b{color:#c7c7cc}
+tr.tot td{font-weight:600;border-bottom:none}
+.tpl{border:0.3mm solid #d2d2d7;border-radius:4mm;padding:4.5mm 6mm;margin-bottom:3.5mm}.tpl .lbl{margin-bottom:1.5mm}.tpl .m{font-size:11pt;line-height:1.5}.tpl .m b{font-weight:600}
+</style></head><body><div class="page">
+<div class="top"><img src="logo_dark.png"><span class="kw">MESSAGE · FREE TEMPLATE</span></div>
+<h1>Long email, no reply?<br><b>Send three lines.</b></h1>
+<p class="lede">Decision makers skim. A message they can read in ten seconds, about their problem, gets an answer. An introduction about your company gets archived.<br><span class="ml">ഒരു email-ൽ ഒരു കാര്യം മാത്രം.</span></p>
+<div class="grid">
+<div class="opt"><div class="big">1</div><h3>Their problem</h3><p>One question about something they already feel.</p><q>Sir, are overtime disputes with drivers taking your team's time?</q></div>
+<div class="opt"><div class="big">2</div><h3>Someone else's result</h3><p>A similar customer, a real result, a short time frame.</p><q>We sorted this for a Dammam warehouse in one month.</q></div>
+<div class="opt"><div class="big">3</div><h3>A two-option question</h3><p>Not "yes or no". Which one.</p><q>15-minute call: Tuesday or Wednesday?</q></div>
+</div>
+<div class="card" style="margin-top:7mm"><h2>Subject line rules</h2><ul>
+<li>Two to four words, about their problem: "Driver overtime", not "Introduction".</li>
+<li>No fake "Re:" or "Fwd:". No capitals, no exclamation marks.</li>
+<li>Read it on your phone before you send. If it needs scrolling, it's too long.</li>
+</ul></div>
+<div class="foot"><span><b>Shajal Speaks</b> · Nothing personal. Just business.</span><span>WhatsApp <b>+966 56 174 9655</b></span></div></div><div class="page">
+<div class="top"><img src="logo_dark.png"><span class="kw">MESSAGE · 5 TEMPLATES</span></div>
+<h1>Five you can<br><b>send today.</b></h1>
+<p class="lede" style="margin-bottom:6mm">Works for email, WhatsApp or LinkedIn. Replace the words in brackets with a customer and a result you really have.</p>
+<div class="tpl"><div class="lbl">Time attendance</div><div class="m">Sir, are overtime disputes with drivers taking your team's time? We sorted this for <b>[a warehouse in Dammam]</b> in <b>[one month]</b>. 15-minute call: Tuesday or Wednesday?</div></div><div class="tpl"><div class="lbl">Access control</div><div class="m">Sir, does your team still check who entered the server room from a paper register? <b>[A Riyadh office]</b> replaced it with card and PIN logs in <b>[two weeks]</b>. 15 minutes: Sunday or Monday?</div></div><div class="tpl"><div class="lbl">CCTV</div><div class="m">Sir, when something goes missing on site, how long does it take to find the footage? We brought that down to minutes for <b>[a site in Jubail]</b>. Quick call: Tuesday or Thursday?</div></div><div class="tpl"><div class="lbl">Visitor management</div><div class="m">Sir, during a fire drill, how do you know who is still inside the building? We set this up for <b>[a school group in Riyadh]</b> in <b>[three weeks]</b>. 15 minutes: Monday or Tuesday?</div></div><div class="tpl"><div class="lbl">Canteen management</div><div class="m">Sir, are you paying for meals nobody ate? <b>[A contractor camp in Dammam]</b> linked meals to attendance and stopped it. Short call: Sunday or Wednesday?</div></div>
+<p class="note" style="margin-top:3mm">Send each one to one person you have a reason to contact. Never as a bulk blast.</p>
+<div class="foot"><span><b>Shajal Speaks</b> · Nothing personal. Just business.</span><span>WhatsApp <b>+966 56 174 9655</b></span></div></div></body></html>
