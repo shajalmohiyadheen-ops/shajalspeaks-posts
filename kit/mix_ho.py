@@ -25,7 +25,7 @@ if b.TICKS:
     for i,tt in enumerate(times):
         fq=2200-1100*i/len(times); L=int(0.018*sr)
         put(np.sin(2*np.pi*fq*np.arange(L)/sr)*np.exp(-np.arange(L)/(0.004*sr)), tt, 0.34)
-put(th, b.SLAM, 1.35)
+put(th, b.SLAM, float(__import__('os').environ.get('SLAMGAIN','1.35')))
 for stk in getattr(b,'STICKERS',[]):
     if len(stk)>6: continue
     L=int(0.07*sr); tt_=np.arange(L)/sr

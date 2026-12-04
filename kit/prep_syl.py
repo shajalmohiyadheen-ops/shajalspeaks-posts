@@ -48,7 +48,7 @@ def align_seg(lines,S,bs,nt):
 
 # hook = units before hook_n end at the first pause >= 0.55 s after 3 s (Shajal's natural break after the hook line)
 hg=[i for i in range(len(bs)-1) if bs[i+1][0]-bs[i][1]>=0.55 and bs[i][1]>3.0]
-k0=hg[0]+1 if os.environ.get('HOOKANCHOR','1')=='1' and hg else None
+k0=int(os.environ['HOOKK']) if os.environ.get('HOOKK') else (hg[0]+1 if os.environ.get('HOOKANCHOR','1')=='1' and hg else None)
 if k0:
     b1,b2=bs[:k0],bs[k0:]
     n1=nt[nt<=b1[-1][1]]; n2=nt[nt>=b2[0][0]]
