@@ -1,0 +1,14 @@
+Petty cash manage ചെയ്ത് മടുത്തോ?
+
+Paper bill, chat photo, Excel. മാസാവസാനം bill തിരഞ്ഞ് നടക്കേണ്ട.
+
+ഞങ്ങളുടെ ഒരു customer-ന് വേണ്ടി ഉണ്ടാക്കിയ app:
+- ഓരോ staff-നും mobile app
+- Saudi e-invoice QR code-ൽ നിന്ന് amount, VAT, shop, date
+- Accountant-ന് central application-ൽ verify, reconcile ചെയ്യാം
+
+നിങ്ങളുടെ business-നും ഇതുപോലൊരു system വേണോ? DM ചെയ്യൂ, അല്ലെങ്കിൽ bio-യിലെ WhatsApp link വഴി message ചെയ്യൂ.
+
+വീഡിയോയിലെ പേരുകളും തുകകളും sample ആണ്.
+
+#pettycash #businessautomation #saudimalayali #gulfmalayali #shajalspeaks
