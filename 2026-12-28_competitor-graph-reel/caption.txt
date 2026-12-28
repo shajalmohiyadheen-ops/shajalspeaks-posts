@@ -1,7 +1,7 @@
 Competitor-ന്റെ പുതിയ product ആദ്യം അറിയുന്നത് ആര്? നിങ്ങളോ, നിങ്ങളുടെ customer-ഓ?
 
 ഒരൊറ്റ dashboard-ൽ:
-- നിങ്ങളുടെയും competitors-ന്റെയും website, LinkedIn, Facebook, Instagram, TikTok
+- നിങ്ങളുടെയും competitors-ന്റെയും website, Facebook, Instagram
 - Likes, shares, comments: അവർക്ക് എത്ര, നിങ്ങൾക്ക് എത്ര
 - Trending products
 - എല്ലാ ആഴ്ചയും ഒരു report, മൂന്ന് തീരുമാനം
