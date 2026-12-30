@@ -1,0 +1,16 @@
+Bank-ൽ പണമുണ്ട്. അതുകൊണ്ട് കമ്പനി ലാഭത്തിലാണോ?
+
+മിക്ക owner-മാരും P&L കാണുന്നത് വർഷത്തിൽ ഒരിക്കൽ, auditor വരുമ്പോൾ. അപ്പോഴേക്കും തിരുത്താനുള്ള സമയം കഴിഞ്ഞു.
+
+എല്ലാ മാസവും ഒരു page P&L നോക്കിയാൽ:
+- Sales കൂടിയോ
+- Margin കുറഞ്ഞോ
+- ചെലവ് എവിടെ കൂടി
+
+Business system എന്നാൽ വലിയ software അല്ല. എല്ലാ മാസവും ഒരേ തീയതിയിൽ, ഒരേ report.
+
+നിങ്ങൾ അവസാനമായി P&L കണ്ടത് ഏത് മാസമാണ്? Comment ചെയ്യൂ.
+
+വീഡിയോയിലെ പേരുകളും കണക്കുകളും sample ആണ്.
+
+#profitandloss #businesssystems #businessowners #saudimalayali #shajalspeaks
